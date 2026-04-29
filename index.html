@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Premium - Agendamento Online</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-cut"></i>
+                <h1>Barbearia Premium</h1>
+            </div>
+            <div class="header-right">
+                <nav class="nav">
+                    <button class="nav-btn active" onclick="showTab('agendar')">Agendar</button>
+                    <button class="nav-btn" onclick="showTab('avaliacoes')">Avaliações</button>
+                    <button class="nav-btn" onclick="showTab('comodidades')">Comodidades</button>
+                </nav>
+                <button class="admin-btn" onclick="abrirModalAdmin()" title="Acesso Administrativo">
+                    <i class="fas fa-lock"></i>
+                    Admin
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- Aba de Agendamento -->
+        <section id="agendar" class="tab-content active">
+            <div class="container">
+                <h2>Agende seu Horário</h2>
+
+                <!-- Seleção de Serviço -->
+                <div class="step">
+                    <h3>1. Escolha o Serviço</h3>
+                    <div class="services-grid" id="services-grid">
+                        <!-- Serviços serão carregados dinamicamente -->
+                    </div>
+                </div>
+
+                <!-- Seleção de Data -->
+                <div class="step">
+                    <h3>2. Escolha a Data</h3>
+                    <input type="date" id="data-agendamento" class="date-input" min="" onchange="carregarHorarios()">
+                </div>
+
+                <!-- Seleção de Horário -->
+                <div class="step">
+                    <h3>3. Escolha o Horário</h3>
+                    <div id="horarios-container" class="horarios-grid">
+                        <p class="info-text">Selecione uma data primeiro</p>
+                    </div>
+                </div>
+
+                <!-- Formulário de Dados -->
+                <div class="step">
+                    <h3>4. Seus Dados</h3>
+                    <form id="agendamento-form" class="form">
+                        <div class="form-group">
+                            <label for="cliente-nome">Nome Completo</label>
+                            <input type="text" id="cliente-nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cliente-telefone">Telefone (WhatsApp)</label>
+                            <input type="tel" id="cliente-telefone" placeholder="(11) 99999-9999" required>
+                        </div>
+                        <button type="submit" class="btn-primary" id="btn-agendar">
+                            <i class="fas fa-calendar-check"></i>
+                            Confirmar Agendamento
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Aba de Avaliações -->
+        <section id="avaliacoes" class="tab-content">
+            <div class="container">
+                <h2>O que nossos clientes dizem</h2>
+
+                <!-- Formulário de Avaliação -->
+                <div class="avaliacao-form">
+                    <h3>Deixe sua avaliação</h3>
+                    <form id="avaliacao-form" class="form">
+                        <div class="form-group">
+                            <label for="avaliacao-nome">Seu Nome</label>
+                            <input type="text" id="avaliacao-nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="avaliacao-servico">Serviço Realizado</label>
+                            <select id="avaliacao-servico" required>
+                                <option value="">Selecione o serviço</option>
+                                <option value="Corte Disfarçado">Corte Disfarçado</option>
+                                <option value="Corte Social">Corte Social</option>
+                                <option value="Barba">Barba</option>
+                                <option value="Corte + Barba">Corte + Barba</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Avaliação</label>
+                            <div class="estrelas" id="estrelas-avaliacao">
+                                <i class="far fa-star" data-rating="1"></i>
+                                <i class="far fa-star" data-rating="2"></i>
+                                <i class="far fa-star" data-rating="3"></i>
+                                <i class="far fa-star" data-rating="4"></i>
+                                <i class="far fa-star" data-rating="5"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="avaliacao-comentario">Comentário (opcional)</label>
+                            <textarea id="avaliacao-comentario" rows="3" placeholder="Conte sua experiência..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-star"></i>
+                            Enviar Avaliação
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Lista de Avaliações -->
+                <div class="avaliacoes-list" id="avaliacoes-list">
+                    <!-- Avaliações serão carregadas dinamicamente -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Aba de Comodidades -->
+        <section id="comodidades" class="tab-content">
+            <div class="container">
+                <h2>Nossas Comodidades</h2>
+
+                <div class="comodidades-grid">
+                    <div class="comodidade-card">
+                        <div class="comodidade-icon">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <h3>Wi-Fi Gratuito</h3>
+                        <p>Navegue enquanto aguarda seu atendimento. Conexão rápida e estável disponível para todos os clientes.</p>
+                    </div>
+
+                    <div class="comodidade-card">
+                        <div class="comodidade-icon">
+                            <i class="fas fa-couch"></i>
+                        </div>
+                        <h3>Sofá Confortável</h3>
+                        <p>Área de espera aconchegante com móveis premium para sua comodidade. Relaxe enquanto aguarda sua vez.</p>
+                    </div>
+
+                    <div class="comodidade-card">
+                        <div class="comodidade-icon">
+                            <i class="fas fa-glass-water"></i>
+                        </div>
+                        <h3>Água Gelada</h3>
+                        <p>Hidrate-se durante sua visita! Oferecemos água gelada de qualidade gratuitamente para todos os clientes.</p>
+                    </div>
+
+                    <div class="comodidade-card">
+                        <div class="comodidade-icon">
+                            <i class="fas fa-restroom"></i>
+                        </div>
+                        <h3>Banheiro Limpo</h3>
+                        <p>Instalações sempre limpas e higienizadas. Contamos com produtos de higiene disponíveis para sua comodidade.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de Confirmação -->
+    <div id="modal-confirmacao" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Agendamento Confirmado!</h3>
+                <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Conteúdo será preenchido dinamicamente -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="fecharModal()">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Loading -->
+    <div id="loading-modal" class="loading-modal">
+        <div class="loading-content">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Processando...</p>
+        </div>
+    </div>
+
+    <!-- Modal Admin -->
+    <div id="modal-admin" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Acesso Administrativo</h3>
+                <span id="fechar-modal-admin" class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="admin-login-form">
+                    <div class="form-group">
+                        <label for="admin-senha">Senha de Acesso:</label>
+                        <input type="password" id="admin-senha" name="senha" required placeholder="Digite a senha">
+                    </div>
+                    <div id="admin-erro" class="erro-mensagem"></div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Entrar
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

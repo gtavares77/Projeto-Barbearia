@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - Barbearia Premium</title>
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Login Form -->
+        <div id="login-section" class="login-section">
+            <div class="login-card">
+                <div class="login-header">
+                    <i class="fas fa-lock"></i>
+                    <h2>Acesso Restrito</h2>
+                </div>
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="admin-password">Senha de Acesso</label>
+                        <input type="password" id="admin-password" placeholder="Digite a senha" required>
+                    </div>
+                    <button type="submit" class="btn-login">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Entrar
+                    </button>
+                </form>
+                <div id="login-error" class="error-message" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="dashboard-section" class="dashboard-section" style="display: none;">
+            <header class="dashboard-header">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-cut"></i>
+                        <h1>Painel Administrativo</h1>
+                    </div>
+                    <button id="logout-btn" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Sair
+                    </button>
+                </div>
+            </header>
+
+            <main class="dashboard-main">
+                <!-- Estatísticas -->
+                <section class="stats-section">
+                    <h2>Estatísticas</h2>
+                    <div class="stats-grid" id="stats-grid">
+                        <!-- Estatísticas serão carregadas dinamicamente -->
+                    </div>
+                </section>
+
+                <!-- Filtros -->
+                <section class="filters-section">
+                    <div class="filters-content">
+                        <div class="filter-group">
+                            <label for="filter-data">Data:</label>
+                            <input type="date" id="filter-data">
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-status">Status:</label>
+                            <select id="filter-status">
+                                <option value="">Todos</option>
+                                <option value="pendente">Pendente</option>
+                                <option value="confirmado">Confirmado</option>
+                                <option value="concluido">Concluído</option>
+                                <option value="cancelado">Cancelado</option>
+                            </select>
+                        </div>
+                        <button id="btn-filtrar" class="btn-filter">
+                            <i class="fas fa-filter"></i>
+                            Filtrar
+                        </button>
+                        <button id="btn-limpar" class="btn-clear">
+                            <i class="fas fa-times"></i>
+                            Limpar
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Lista de Agendamentos -->
+                <section class="agendamentos-section">
+                    <div class="section-header">
+                        <h2>Agendamentos</h2>
+                        <button id="btn-refresh" class="btn-refresh">
+                            <i class="fas fa-sync-alt"></i>
+                            Atualizar
+                        </button>
+                    </div>
+
+                    <div class="agendamentos-table-container">
+                        <table class="agendamentos-table" id="agendamentos-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Cliente</th>
+                                    <th>Telefone</th>
+                                    <th>Serviço</th>
+                                    <th>Data</th>
+                                    <th>Hora</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="agendamentos-tbody">
+                                <!-- Agendamentos serão carregados dinamicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="no-agendamentos" class="no-data" style="display: none;">
+                        <i class="fas fa-calendar-times"></i>
+                        <p>Nenhum agendamento encontrado.</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal de Detalhes -->
+    <div id="modal-detalhes" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Detalhes do Agendamento</h3>
+                <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body" id="modal-detalhes-body">
+                <!-- Conteúdo será preenchido dinamicamente -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="fecharModal()">Fechar</button>
+                <button id="btn-editar" class="btn-primary">Editar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Edição -->
+    <div id="modal-edicao" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Editar Agendamento</h3>
+                <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="edicao-form" class="form">
+                    <input type="hidden" id="edit-id">
+                    <div class="form-group">
+                        <label for="edit-nome">Nome do Cliente</label>
+                        <input type="text" id="edit-nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-telefone">Telefone</label>
+                        <input type="tel" id="edit-telefone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-status">Status</label>
+                        <select id="edit-status">
+                            <option value="pendente">Pendente</option>
+                            <option value="confirmado">Confirmado</option>
+                            <option value="concluido">Concluído</option>
+                            <option value="cancelado">Cancelado</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-notas">Notas</label>
+                        <textarea id="edit-notas" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="fecharModalEdicao()">Cancelar</button>
+                <button id="btn-salvar" class="btn-primary">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div id="modal-confirmacao" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirmar Ação</h3>
+                <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body" id="modal-confirmacao-body">
+                <!-- Conteúdo será preenchido dinamicamente -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="fecharModalConfirmacao()">Cancelar</button>
+                <button id="btn-confirmar" class="btn-danger">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div id="loading-modal" class="loading-modal">
+        <div class="loading-content">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Carregando...</p>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
